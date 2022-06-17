@@ -12,7 +12,7 @@ All source components are configured under `sources:`, there is one required `ur
 A helper command is provided to help you craft/maintain such config files:
 
 ```
-portable-python checksum --type sha256 <url>
+portable-python checksum <component> <version>
 ```
 
 The command will output a copy-pastable snippet to use in a config file
