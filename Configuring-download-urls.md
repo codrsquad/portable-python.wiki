@@ -9,6 +9,9 @@ All source components are configured under `sources:`, there is one required `ur
 - `sha512:` sha512 checksum of downloaded blob, will be verified if provided
 - `sha512sum:`: url to a bzip2-like sum file, see https://sourceware.org/pub/bzip2/sha512.sum
 
+A helper command is provided to help you craft/maintain such config files: `portable-python checksum --type sha256 <url>`
+The command will output a copy-pastable snippet to use in a config file
+
 # Simplest case: just a url
 
 No verification on downloaded blob is performed
@@ -44,17 +47,6 @@ sources:
   openssl:
     url: https://www.openssl.org/source/openssl-{version}.tar.gz
     sha256: https://www.openssl.org/source/openssl-{version}.tar.gz.sha256
-```
-
-# sha256 example, with no generic version in url:
-
-Use this form if you don't care to support n versions and want to just maintain urls and shas
-
-```
-sources:
-  openssl:
-    url: https://www.openssl.org/source/openssl-1.1.1o.tar.gz
-    sha256: ...
 ```
 
 # sha512sum style:
