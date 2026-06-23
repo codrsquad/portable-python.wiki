@@ -1,45 +1,13 @@
-`portable-python` is a python CLI that aims to make compiling portable python binaries automatable.
+# Portable Python
 
+`portable-python` is a CLI and Python library that compiles **portable** CPython binaries from source - statically linked and relocatable, so the result can be unpacked into any folder and run with no installer (Linux and macOS).
 
-# What is a "portable python"?
+## Documentation
 
-It's a binary python distribution (``.tar.gz`` or ``.zip``) that can be decompressed in any folder,
-and used from there without further ado (ie: no need to run an "installer" and things like that).
+The documentation now lives in the repository, as a small self-contained knowledge bundle:
 
-The idea here is to allow for automated systems to:
+**→ [`docs/`](https://github.com/codrsquad/portable-python/tree/main/docs)**
 
-- Easily obtain a python binary, that can be used in sandboxes / workstations / laptops / instances...
+Start at [`docs/index.md`](https://github.com/codrsquad/portable-python/blob/main/docs/index.md); it covers the overview and build flow, the architecture, the CLI, the external modules, configuration, and developer guides.
 
-- Have an open source tool that can compile such portable pythons reliably,
-  without having to worry about the compilation part.
-
-- Be able to inspect any python installation, and point out how portable it is,
-  which shared or non-standard libraries it is using
-
-
-# Installation
-
-`portable-python` can be installed like any other python CLI:
-
-With [pickley](https://pypi.org/project/pickley/):
-
-```
-pickley install portable-python
-portable-python --help
-portable-python inspect /usr/bin/python3
-```
-
-With [pipx](https://pypi.org/project/pipx/)
-
-```
-pipx run portable-python inspect /usr/bin/python3
-```
-
-Using ``pip install`` (a CI builder would probably do this):
-
-```
-/usr/bin/python3 -mvenv /tmp/pp
-/tmp/pp/bin/python -mpip install portable-python
-/tmp/pp/bin/portable-python --help
-/tmp/pp/bin/portable-python inspect /usr/bin/python3
-```
+For installation and a quick start, see the [README](https://github.com/codrsquad/portable-python/blob/main/README.rst).
